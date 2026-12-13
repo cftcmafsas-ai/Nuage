@@ -3059,3 +3059,37 @@ img,video,canvas,svg{max-width:100%}
   0%,100%{transform:rotate(15deg) scale(1);filter:drop-shadow(0 0 5px rgba(176,0,255,.35))}
   50%{transform:rotate(32deg) scale(1.12);filter:drop-shadow(0 0 12px rgba(176,0,255,.85))}
 }
+
+
+/* Ajustements validés : pictogramme du Studio créatif et identité FIFOU sur tous les écrans. */
+.space-grid .space-card.creative-space .creative-art{
+ display:grid!important;place-items:center!important;
+ width:58px!important;height:58px!important;
+ right:18px!important;bottom:7px!important;
+ border:1.7px solid #B000FF!important;border-radius:15px!important;
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ box-shadow:0 0 0 1px rgba(176,0,255,.28),0 0 13px rgba(176,0,255,.48),inset 0 0 0 1px rgba(176,0,255,.12)!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:0 0 8px rgba(176,0,255,.72)!important;
+}
+.hero-heading .fifou-home-button{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:88px!important;height:108px!important;min-width:88px!important;min-height:108px!important;
+ padding:0!important;overflow:visible!important;align-self:flex-end!important;
+}
+.hero-heading .fifou-home-button #mon-univers-ai-panel-host{
+ width:88px!important;height:108px!important;min-height:108px!important;overflow:visible!important;
+}
+@media(max-width:760px){
+ .hero-heading .fifou-home-button{
+  width:88px!important;height:108px!important;min-width:88px!important;min-height:108px!important;
+  align-self:flex-end!important;justify-content:center!important;
+ }
+ .hero-heading .fifou-home-button #mon-univers-ai-panel-host{
+  width:88px!important;height:108px!important;min-height:108px!important;
+ }
+ .space-grid .space-card.creative-space .creative-art{
+  width:54px!important;height:54px!important;right:12px!important;bottom:5px!important;
+  border-radius:14px!important;
+ }
+}
