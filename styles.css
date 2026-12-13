@@ -1528,7 +1528,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @keyframes nuage-orbit-spin{from{transform:translate(-50%,-50%) rotate(-18deg)}to{transform:translate(-50%,-50%) rotate(342deg)}}@keyframes nuage-orbit-spin-two{from{transform:translate(-50%,-50%) rotate(54deg)}to{transform:translate(-50%,-50%) rotate(414deg)}}
 @keyframes nuage-orbit-breathe{0%,100%{opacity:.55}50%{opacity:1}}
 .app-shell{position:relative;z-index:2}
-.sidebar,.profile,.universe-link,.topbar,.central-status,.profile-button,
+.profile,.universe-link,.topbar,.central-status,.profile-button,
 .search-panel,.library-panel,.library-empty,.space-card,.folder-card,.central-note,
 .conversation-list,.conversation-preview,.generic-card,.feature-card,.notice-panel,
 .collection-card,.feature-page,.message-layout,.library-controls,.library-filters,
