@@ -3014,7 +3014,7 @@ img,video,canvas,svg{max-width:100%}
  animation:creativeSpark 3.1s ease-in-out infinite!important;
 }
 .space-grid .space-card.creative-space svg.creative-art path{
- fill:none!important;stroke:#B000FF!important;stroke-width:2.5!important;
+ fill:none!important;stroke:#FFFFFF!important;stroke-width:2.5!important;
  stroke-linecap:round!important;stroke-linejoin:round!important;
  filter:drop-shadow(0 0 4px rgba(176,0,255,.9))!important;
 }
