@@ -2877,3 +2877,101 @@ html body .sidebar#nuageDock .main-nav .nav:hover .nav-icon{
   html body .sidebar#nuageDock .main-nav .nav[aria-current="page"],
   html body .sidebar#nuageDock .main-nav .nav:hover{animation:none!important;transform:none!important}
 }
+
+/* Responsive unifié — téléphone et tablette.
+   Le Centre de pilotage reste un dock flottant : il ne réduit jamais la zone de contenu. */
+html,body{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
+.app-shell{
+  display:block!important;
+  width:100%!important;
+  max-width:1680px!important;
+  min-height:100vh;
+  margin:0 auto!important;
+}
+.workspace{
+  display:flex!important;
+  width:100%!important;
+  max-width:1600px!important;
+  min-width:0!important;
+  margin:0 auto!important;
+  flex-direction:column!important;
+}
+.view{min-width:0;width:100%}
+.view.active{display:block}
+#photos.view.active,#messages.view.active,#generic.view.active{width:100%;min-width:0}
+#generic-content{min-width:0;width:100%;max-width:100%}
+#generic-content>*{min-width:0;max-width:100%}
+img,video,canvas,svg{max-width:100%}
+@media(max-width:1120px){
+  html body .app-shell{display:block!important;width:100%!important;max-width:100%!important;padding:0!important}
+  html body .workspace{
+    display:flex!important;width:100%!important;max-width:100%!important;
+    min-width:0!important;margin:0 auto!important;padding:0 18px 32px!important;
+  }
+  html body .sidebar#nuageDock{
+    position:fixed!important;left:0!important;top:10px!important;bottom:10px!important;
+    width:min(290px,86vw)!important;height:auto!important;min-height:0!important;
+    margin:0!important;z-index:12050!important;transform:translateX(-105%)!important;
+  }
+  html body.nuage-dock-open .sidebar#nuageDock{transform:translateX(0)!important}
+  html body .nuage-dock-trigger{z-index:15010!important}
+  .space-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .folder-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  html body{min-height:100%;overflow-x:hidden}
+  html body .app-shell{padding:0!important}
+  html body .workspace{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    padding:0 14px calc(104px + env(safe-area-inset-bottom))!important;
+  }
+  html body .topbar{width:100%;min-width:0}
+  html body .hero-heading,html body .page-heading{max-width:100%;overflow-wrap:anywhere}
+  html body .view.active{display:block!important;min-width:0!important;width:100%!important}
+  html body #generic-content,
+  html body #generic-content>*{width:100%;min-width:0;max-width:100%}
+  html body .message-layout{grid-template-columns:minmax(0,1fr)!important}
+  html body .space-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .folder-strip{grid-template-columns:minmax(0,1fr)!important}
+  html body .mobile-dock{
+    display:flex!important;right:9px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;
+    left:9px!important;z-index:11000!important;max-width:calc(100vw - 18px);
+  }
+  html body .mobile-dock button{min-width:0;min-height:44px}
+  html body .sidebar#nuageDock{
+    display:flex!important;position:fixed!important;left:0!important;top:8px!important;bottom:8px!important;
+    width:min(290px,86vw)!important;height:auto!important;min-height:0!important;
+    margin:0!important;padding:18px 14px!important;z-index:12050!important;
+    transform:translateX(-105%)!important;
+  }
+  html body.nuage-dock-open .sidebar#nuageDock{transform:translateX(0)!important}
+  html body .sidebar#nuageDock .main-nav{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+  html body .sidebar#nuageDock .main-nav .nav{
+    display:flex!important;flex-direction:row!important;width:100%!important;min-width:0!important;
+    min-height:43px!important;white-space:normal!important;text-align:left!important;
+  }
+  html body .nuage-dock-trigger{
+    left:0!important;top:50%!important;width:16px!important;height:54px!important;
+    padding:0!important;background:transparent!important;box-shadow:none!important;
+    transform:translateY(-50%)!important;touch-action:manipulation;
+  }
+  html body .nuage-dock-trigger span{
+    width:5px!important;height:100%!important;margin:0!important;border-radius:0 5px 5px 0!important;
+    background:#d86bff!important;
+    box-shadow:0 0 7px #d86bff,0 0 17px rgba(216,107,255,.82),0 0 30px rgba(216,107,255,.35)!important;
+  }
+  html body .nuage-dock-trigger:hover span,
+  html body .nuage-dock-trigger:focus-visible span{width:7px!important}
+}
+@media(max-width:380px){
+  html body .workspace{padding-right:10px!important;padding-left:10px!important}
+  html body .space-grid{gap:7px!important}
+  html body .space-card{min-width:0;padding:9px!important}
+  html body .mobile-dock{right:5px!important;left:5px!important}
+  html body .mobile-dock button{font-size:8px!important}
+}
+@media(pointer:coarse) and (min-width:761px) and (max-width:1120px){
+  html body .nuage-dock-trigger{width:14px!important;height:54px!important;touch-action:manipulation}
+  html body .nuage-dock-trigger span{width:5px!important;margin:0!important}
+}
+
