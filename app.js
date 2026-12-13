@@ -1010,7 +1010,19 @@ function mountFifouLauncher(){
   widget.style.bottom="auto";widget.style.left="auto";widget.style.transform="none";
   widget.style.margin="0";widget.style.gap="0";widget.style.pointerEvents="none";
  }
- if(name)name.style.display="none";
+ if(widget){
+  widget.style.display="flex";widget.style.flexDirection="column";
+  widget.style.alignItems="center";widget.style.justifyContent="center";
+  widget.style.gap="4px";widget.style.width="88px";widget.style.height="auto";
+ }
+ if(name){
+  name.style.display="block";name.style.position="relative";
+  name.style.margin="0";name.style.padding="0";
+  name.style.fontSize="11px";name.style.fontWeight="800";
+  name.style.letterSpacing="2px";name.style.lineHeight="1.2";
+  name.style.textAlign="center";name.style.color="#B000FF";
+  name.style.textShadow="0 0 8px rgba(176,0,255,.8)";
+ }
  slot.classList.add("has-real-fifou");
  slot.setAttribute("aria-label","Parler à FIFOU");
  return true;
