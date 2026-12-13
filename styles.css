@@ -582,7 +582,7 @@ body{
 .space-card.photo-space{animation:blueEdgePulse 3.8s ease-in-out infinite}
 .space-card.people-space{animation:violetEdgePulse 4.1s ease-in-out infinite}
 .space-card.message-space{animation:greenEdgePulse 3.9s ease-in-out infinite}
-.space-card.creative-space{animation:peachEdgePulse 4.3s ease-in-out infinite}
+.space-card.creative-space{animation:violetEdgePulse 4.3s ease-in-out infinite}
 .space-card:hover{animation-play-state:paused;transform:translateY(-7px) scale(1.012)}
 .space-card:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media(max-width:760px){
