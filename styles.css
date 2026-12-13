@@ -2584,11 +2584,7 @@ body{
   background-image: none !important;
   box-shadow: none !important;
 }
-/* Conserver les contours électriques des deux cadres, sans fond violet. */
-#messages#messages .conversation-list,
-#messages#messages .conversation-preview {
-  border: 1.6px solid var(--nuage-electric-pink, #FF2DAA) !important;
-}
+
 
 
 /* Navigation et carnet central Contacts — application Messages unifiée */
