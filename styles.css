@@ -2984,22 +2984,15 @@ img,video,canvas,svg{max-width:100%}
     background:rgba(176,0,255,.12)!important;border:1.5px solid #B000FF!important;
     box-shadow:0 0 10px rgba(176,0,255,.28)!important;font-variant-emoji:text;
   }
-  html body .space-card.creative-space{
-    background:rgba(255,255,255,.10)!important;background-color:rgba(255,255,255,.10)!important;
-    border:1px solid rgba(255,255,255,.98)!important;
-    box-shadow:0 15px 32px rgba(255,255,255,.10),0 0 0 1px rgba(255,255,255,.24),inset 0 1px rgba(255,255,255,.9)!important;
-  }
   /* Mouvements décoratifs de l'accueil rétablis sur mobile uniquement. */
   html body .space-card.photo-space{animation:blueEdgePulse 3.8s ease-in-out infinite!important}
   html body .space-card.people-space{animation:violetEdgePulse 4.1s ease-in-out infinite!important}
   html body .space-card.message-space{animation:greenEdgePulse 3.9s ease-in-out infinite!important}
-  html body .space-card.creative-space{animation:peachEdgePulse 4.3s ease-in-out infinite!important}
   html body .mini-gallery{animation:photoAlbumFloat 3.8s ease-in-out infinite!important}
   html body .mini-gallery i{animation:photoAlbumFan 3.2s ease-in-out infinite!important}
   html body .orbit-art{animation:peopleOrbit 11s linear infinite!important}
   html body .orbit-art i{animation:peopleDotPulse 2.8s ease-in-out infinite!important}
   html body .message-art i{animation:messageBob 2.6s ease-in-out infinite!important}
-  html body .creative-art{animation:creativeSpark 3.1s ease-in-out infinite!important}
   html body .nuage-orbit-one{animation:nuage-orbit-spin 18s linear infinite!important}
   html body .nuage-orbit-two{animation:nuage-orbit-spin-two 25s linear infinite!important}
   html body .nuage-orbit-sphere{animation:nuage-orbit-breathe 2.8s ease-in-out infinite!important}
@@ -3007,87 +3000,26 @@ img,video,canvas,svg{max-width:100%}
 }
 
 
-/* Correctifs mobiles validés — Studio créatif violet et retrait de la barre du titre. */
-@media(max-width:760px){
-  /* Le bloc de titre reste libre et transparent : aucune bordure verticale/grise. */
-  html body #photos > .hero-heading{
-    border:0!important;
-    outline:0!important;
-    box-shadow:none!important;
-    border-radius:0!important;
-    padding:0!important;
-    background:transparent!important;
-  }
-
-  /* Le cadre du Studio créatif reprend le violet électrique des autres espaces. */
-  html body .space-grid .space-card.creative-space{
-    border:1.7px solid #B000FF!important;
-    background:transparent!important;
-    background-color:transparent!important;
-    background-image:none!important;
-    box-shadow:0 0 0 1px rgba(176,0,255,.34),0 0 14px rgba(176,0,255,.48),0 0 30px rgba(176,0,255,.22)!important;
-    animation:creativeVioletFrame 4.3s ease-in-out infinite!important;
-  }
-
-  /* L'étoile reste blanche, entourée d'un cercle violet, sans fond ni reflet. */
-  html body .space-grid .creative-art{
-    display:grid!important;
-    place-items:center!important;
-    width:54px!important;
-    height:54px!important;
-    right:12px!important;
-    bottom:2px!important;
-    border:1.7px solid #B000FF!important;
-    border-radius:50%!important;
-    background:transparent!important;
-    background-color:transparent!important;
-    background-image:none!important;
-    color:#fff!important;
-    -webkit-text-fill-color:#fff!important;
-    font-size:35px!important;
-    text-shadow:0 0 8px rgba(176,0,255,.75)!important;
-    filter:none!important;
-    box-shadow:0 0 0 1px rgba(176,0,255,.28),0 0 12px rgba(176,0,255,.48),inset 0 0 0 1px rgba(176,0,255,.12)!important;
-    animation:creativeStarViolet 3.1s ease-in-out infinite!important;
-  }
-}
-@keyframes creativeVioletFrame{
-  0%,100%{border-color:#B000FF;box-shadow:0 0 0 1px rgba(176,0,255,.30),0 0 12px rgba(176,0,255,.40),0 0 24px rgba(176,0,255,.18)}
-  50%{border-color:#D77BFF;box-shadow:0 0 0 2px rgba(176,0,255,.48),0 0 20px rgba(176,0,255,.68),0 0 34px rgba(176,0,255,.32)}
-}
-@keyframes creativeStarViolet{
-  0%,100%{transform:rotate(15deg) scale(1);filter:drop-shadow(0 0 5px rgba(176,0,255,.35))}
-  50%{transform:rotate(32deg) scale(1.12);filter:drop-shadow(0 0 12px rgba(176,0,255,.85))}
-}
-
-
-/* Ajustements validés : pictogramme du Studio créatif et identité FIFOU sur tous les écrans. */
+/* Studio créatif — règle unique, identique Mac et mobile.
+   Le pictogramme reste en présentation texte pour éviter le rendu emoji vert d'iOS. */
 .space-grid .space-card.creative-space .creative-art{
  display:grid!important;place-items:center!important;
- width:58px!important;height:58px!important;
- right:18px!important;bottom:7px!important;
+ width:58px!important;height:58px!important;right:18px!important;bottom:7px!important;
+ box-sizing:border-box!important;
  border:1.7px solid #B000FF!important;border-radius:15px!important;
  background:transparent!important;background-color:transparent!important;background-image:none!important;
- box-shadow:0 0 0 1px rgba(176,0,255,.28),0 0 13px rgba(176,0,255,.48),inset 0 0 0 1px rgba(176,0,255,.12)!important;
  color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font-family:"Apple Symbols","Segoe UI Symbol",sans-serif!important;
+ font-variant-emoji:text!important;
  text-shadow:0 0 8px rgba(176,0,255,.72)!important;
+ box-shadow:0 0 0 1px rgba(176,0,255,.28),0 0 13px rgba(176,0,255,.48),inset 0 0 0 1px rgba(176,0,255,.12)!important;
+ animation:creativeSpark 3.1s ease-in-out infinite!important;
 }
-.hero-heading .fifou-home-button{
- display:flex!important;align-items:center!important;justify-content:center!important;
- width:88px!important;height:108px!important;min-width:88px!important;min-height:108px!important;
- padding:0!important;overflow:visible!important;align-self:flex-end!important;
-}
-.hero-heading .fifou-home-button #mon-univers-ai-panel-host{
- width:88px!important;height:108px!important;min-height:108px!important;overflow:visible!important;
+@keyframes creativeSpark{
+ 0%,100%{transform:rotate(15deg) scale(1);filter:drop-shadow(0 0 5px rgba(176,0,255,.35))}
+ 50%{transform:rotate(32deg) scale(1.12);filter:drop-shadow(0 0 12px rgba(176,0,255,.85))}
 }
 @media(max-width:760px){
- .hero-heading .fifou-home-button{
-  width:88px!important;height:108px!important;min-width:88px!important;min-height:108px!important;
-  align-self:flex-end!important;justify-content:center!important;
- }
- .hero-heading .fifou-home-button #mon-univers-ai-panel-host{
-  width:88px!important;height:108px!important;min-height:108px!important;
- }
  .space-grid .space-card.creative-space .creative-art{
   width:54px!important;height:54px!important;right:12px!important;bottom:5px!important;
   border-radius:14px!important;
