@@ -2625,42 +2625,6 @@ body{
 .voice-message-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}.voice-message-tools [role=status]{flex:1 1 220px;min-width:180px;color:var(--blue-deep);font-size:14px;line-height:1.5}#message-voice-preview{display:block;width:min(100%,520px);margin:8px 0}
 
 
-/* Dock Mon Nuage : flottant, sans réserver de colonne dans la page. */
-@media (min-width:761px) {
-  .app-shell {
-    grid-template-columns:minmax(0,1fr)!important;
-    gap:0!important;
-  }
-  .workspace {
-    grid-column:1/-1!important;
-    width:100%!important;
-    min-width:0!important;
-  }
-  .sidebar {
-    position:fixed!important;
-    left:4px!important;
-    top:22px!important;
-    bottom:22px!important;
-    width:270px!important;
-    height:auto!important;
-    min-height:0!important;
-    max-height:none!important;
-    z-index:12050!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
-    transform:translateX(calc(-100% + 12px))!important;
-    transition:transform .28s cubic-bezier(.2,.8,.2,1)!important;
-  }
-  .sidebar:hover,
-  .sidebar:focus-within {
-    transform:translateX(0)!important;
-  }
-}
-@media (min-width:761px) and (prefers-reduced-motion:reduce) {
-  .sidebar {transition:none!important}
-}
-
-
 /* MON NUAGE — harmonisation des espaces intérieurs et redressement pleine largeur.
    Uniquement les rubriques Contacts, Téléphone, Collections, Partagés, Documents,
    Recherche intuitive, Atelier créatif et Importer. Messages et Photos restent intacts. */
@@ -2807,3 +2771,55 @@ body{
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+
+/* Centre de pilotage Mon Nuage — même dock discret que Ma Gestion Web. */
+.nuage-dock-trigger{
+ position:fixed!important;z-index:15010!important;left:0!important;top:50%!important;
+ display:block!important;width:5px!important;height:48px!important;padding:0!important;
+ transform:translateY(-50%)!important;border:0!important;border-radius:0 5px 5px 0!important;
+ background:#d86bff!important;box-shadow:0 0 7px #d86bff,0 0 17px rgba(216,107,255,.82),0 0 30px rgba(216,107,255,.35)!important;
+ cursor:pointer!important;transition:height .2s ease,box-shadow .2s ease!important;
+}
+.nuage-dock-trigger span{display:block;width:100%;height:100%}
+.nuage-dock-trigger:hover,.nuage-dock-trigger:focus-visible{
+ height:58px!important;box-shadow:0 0 9px #ed9cff,0 0 22px rgba(216,107,255,.95)!important;
+}
+.nuage-dock-trigger:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
+html body .sidebar#nuageDock{
+ position:fixed!important;left:0!important;top:18px!important;bottom:18px!important;
+ width:270px!important;height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0!important;z-index:12050!important;overflow-x:hidden!important;overflow-y:auto!important;
+ border-radius:0 24px 24px 0!important;
+ transform:translateX(-105%)!important;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1)!important;
+}
+html body.nuage-dock-open .sidebar#nuageDock{transform:translateX(0)!important}
+@media(max-width:760px){
+ html body .app-shell{display:block!important;padding:0!important}
+ html body .sidebar#nuageDock{
+  left:0!important;top:8px!important;bottom:8px!important;width:min(290px,86vw)!important;
+  height:auto!important;min-height:0!important;margin:0!important;padding:18px 14px!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  border:1px solid rgba(255,255,255,.75)!important;border-left:0!important;
+  border-radius:0 20px 20px 0!important;background:rgba(248,252,255,.96)!important;
+  box-shadow:12px 0 38px rgba(48,71,93,.2)!important;backdrop-filter:blur(24px)!important;
+  transform:translateX(-105%)!important;
+ }
+ html body.nuage-dock-open .sidebar#nuageDock{transform:translateX(0)!important}
+ html body .sidebar#nuageDock .brand{margin:0 4px 20px!important}
+ html body .sidebar#nuageDock .brand-orbit,
+ html body .sidebar#nuageDock .profile,
+ html body .sidebar#nuageDock .side-caption,
+ html body .sidebar#nuageDock .sidebar-bottom{display:none!important}
+ html body .sidebar#nuageDock .main-nav{display:grid!important;gap:5px!important;overflow:visible!important;padding:0!important}
+ html body .sidebar#nuageDock .main-nav .nav{
+  display:flex!important;flex-direction:row!important;justify-content:flex-start!important;
+  width:100%!important;min-height:43px!important;padding:8px 10px!important;
+  border-radius:12px!important;font-size:12px!important;text-align:left!important;white-space:normal!important;
+ }
+ html body .sidebar#nuageDock .nav-icon{width:25px!important;height:25px!important;font-size:17px!important}
+ html body .sidebar#nuageDock .nav kbd{display:block!important}
+ html body .sidebar#nuageDock .nav.active:before{left:0!important;right:auto!important;top:8px!important;bottom:8px!important;width:3px!important;height:auto!important}
+}
+@media(prefers-reduced-motion:reduce){.nuage-dock-trigger,html body .sidebar#nuageDock{transition:none!important}}
