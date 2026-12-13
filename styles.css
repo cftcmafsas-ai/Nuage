@@ -2844,3 +2844,42 @@ html body.nuage-dock-open .sidebar#nuageDock{transform:translateX(0)!important}
  .app-shell{padding:0!important}
  .workspace{padding:0 14px 90px!important}
 }
+
+
+/* Centre de pilotage Mon Nuage — sélection électrique violette, calquée sur l'effet de Ma Gestion Web. */
+@keyframes nuage-sidebar-selected-neon-pulse{
+  0%,100%{
+    transform:translateY(0);
+    box-shadow:0 0 9px rgba(190,72,255,.88),0 0 22px rgba(190,72,255,.68),0 0 38px rgba(190,72,255,.32);
+  }
+  50%{
+    transform:translateY(-1.5px);
+    box-shadow:0 0 14px rgba(211,119,255,1),0 0 30px rgba(190,72,255,.88),0 0 48px rgba(190,72,255,.48);
+  }
+}
+html body .sidebar#nuageDock .main-nav .nav.active,
+html body .sidebar#nuageDock .main-nav .nav[aria-current="page"],
+html body .sidebar#nuageDock .main-nav .nav:hover{
+  background:linear-gradient(110deg,rgba(190,72,255,.28) 0%,rgba(151,61,255,.22) 55%,rgba(213,139,255,.20) 100%)!important;
+  background-color:rgba(166,65,255,.22)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:1px solid rgba(235,202,255,.98)!important;
+  box-shadow:0 0 9px rgba(190,72,255,.88),0 0 22px rgba(190,72,255,.68),0 0 38px rgba(190,72,255,.32)!important;
+  text-shadow:0 0 8px rgba(255,255,255,.55)!important;
+  animation:nuage-sidebar-selected-neon-pulse 2.8s ease-in-out infinite!important;
+}
+html body .sidebar#nuageDock .main-nav .nav.active .nav-icon,
+html body .sidebar#nuageDock .main-nav .nav[aria-current="page"] .nav-icon,
+html body .sidebar#nuageDock .main-nav .nav:hover .nav-icon{
+  background:rgba(93,20,145,.14)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border-color:rgba(235,202,255,.72)!important;
+  box-shadow:0 0 10px rgba(190,72,255,.38)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html body .sidebar#nuageDock .main-nav .nav.active,
+  html body .sidebar#nuageDock .main-nav .nav[aria-current="page"],
+  html body .sidebar#nuageDock .main-nav .nav:hover{animation:none!important;transform:none!important}
+}
