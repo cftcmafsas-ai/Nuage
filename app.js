@@ -1,5 +1,5 @@
 (() => {
-const names={contacts:"Contacts",phone:"Téléphone",photos:"Photo",messages:"Messages",collections:"Collections",people:"Personnes & animaux",shared:"Partagés avec moi",documents:"Documents & dossiers",search:"Recherche intuitive",creative:"Atelier créatif",imports:"Importer"};
+const names={overview:"Vue d’ensemble",contacts:"Contacts",phone:"Téléphone",photos:"Photo",messages:"Messages",collections:"Collections",people:"Personnes & animaux",shared:"Partagés avec moi",documents:"Documents & dossiers",search:"Recherche intuitive",creative:"Atelier créatif",imports:"Importer"};
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 let toastTimer;
 function notify(msg){const t=$("#toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3000)}
@@ -940,9 +940,10 @@ function show(name){
  $$(".view").forEach(v=>v.classList.remove("active"));
  $$(".nav").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
  $$(".mobile-dock button").forEach(b=>b.classList.toggle("dock-active",b.dataset.view===name));
- if(name==="photos"||name==="messages")$("#"+name)?.classList.add("active");
+ if(name==="overview")$("#photos")?.classList.add("active");
+  else if(name==="photos"||name==="messages")$("#"+name)?.classList.add("active");
  else{$("#generic")?.classList.add("active");renderPage(name);if(name==="imports")renderImportPreview()}
- if(name==="photos")renderImportedLibrary();
+ if(name==="photos"||name==="overview")renderImportedLibrary();
  if(name==="messages"){bindMessageComposerMode();renderMessageWorkspace();}
  $("#crumb").textContent=names[name];
  window.scrollTo({top:0,behavior:"smooth"});
