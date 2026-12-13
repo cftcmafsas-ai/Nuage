@@ -3002,25 +3002,28 @@ img,video,canvas,svg{max-width:100%}
 
 /* Studio créatif — règle unique, identique Mac et mobile.
    Le pictogramme reste en présentation texte pour éviter le rendu emoji vert d'iOS. */
-.space-grid .space-card.creative-space .creative-art{
- display:grid!important;place-items:center!important;
+.space-grid .space-card.creative-space svg.creative-art{
+ display:block!important;position:absolute!important;
  width:58px!important;height:58px!important;right:18px!important;bottom:7px!important;
- box-sizing:border-box!important;
+ box-sizing:border-box!important;overflow:visible!important;
  border:1.7px solid #B000FF!important;border-radius:15px!important;
  background:transparent!important;background-color:transparent!important;background-image:none!important;
- color:#fff!important;-webkit-text-fill-color:#fff!important;
- font-family:"Apple Symbols","Segoe UI Symbol",sans-serif!important;
- font-variant-emoji:text!important;
- text-shadow:0 0 8px rgba(176,0,255,.72)!important;
+ color:inherit!important;-webkit-text-fill-color:initial!important;
+ stroke:none!important;
  box-shadow:0 0 0 1px rgba(176,0,255,.28),0 0 13px rgba(176,0,255,.48),inset 0 0 0 1px rgba(176,0,255,.12)!important;
  animation:creativeSpark 3.1s ease-in-out infinite!important;
+}
+.space-grid .space-card.creative-space svg.creative-art path{
+ fill:none!important;stroke:#B000FF!important;stroke-width:2.5!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+ filter:drop-shadow(0 0 4px rgba(176,0,255,.9))!important;
 }
 @keyframes creativeSpark{
  0%,100%{transform:rotate(15deg) scale(1);filter:drop-shadow(0 0 5px rgba(176,0,255,.35))}
  50%{transform:rotate(32deg) scale(1.12);filter:drop-shadow(0 0 12px rgba(176,0,255,.85))}
 }
 @media(max-width:760px){
- .space-grid .space-card.creative-space .creative-art{
+ .space-grid .space-card.creative-space svg.creative-art{
   width:54px!important;height:54px!important;right:12px!important;bottom:5px!important;
   border-radius:14px!important;
  }
