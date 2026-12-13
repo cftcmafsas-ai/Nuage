@@ -16,6 +16,7 @@
  <a class="brand"><img class="brand-logo" src="Logo%20Rodolphe%20arrondi.JPG?v=20c30a0" alt="Logo Rodolphe Torres Tirado"><span><b>Mon Nuage</b><small>PHOTO <i>•</i> MESSAGERIE</small></span><span class="brand-orbit"></span></a>
  <div class="side-caption">ESPACE PERSONNEL</div>
  <nav class="main-nav">
+  <button class="nav" data-view="overview"><span class="nav-icon">⌂</span><span>Vue d’ensemble</span></button>
   <button class="nav" data-view="contacts"><span class="nav-icon">♙</span><span>Contacts</span><kbd>01</kbd></button>
   <button class="nav" data-view="phone"><span class="nav-icon">☎︎</span><span>Téléphone</span><kbd>02</kbd></button>
   <button class="nav" data-view="messages"><span class="nav-icon">◌</span><span>Messages</span><kbd>03</kbd></button>
@@ -101,7 +102,7 @@
  
 </main>
 </div>
-<div class="mobile-dock"><button data-view="contacts"><span>♙</span>Contacts</button><button data-view="phone"><span>☎</span>Téléphone</button><button data-view="messages"><span>◌</span>Messages</button><button data-view="photos"><span>▧</span>Photos</button><button data-view="collections"><span>▤</span>Collections</button></div>
+<div class="mobile-dock"><button data-view="overview"><span>⌂</span>Vue d’ensemble</button><button data-view="contacts"><span>♙</span>Contacts</button><button data-view="phone"><span>☎</span>Téléphone</button><button data-view="messages"><span>◌</span>Messages</button><button data-view="photos"><span>▧</span>Photos</button><button data-view="collections"><span>▤</span>Collections</button></div>
 <div class="toast" id="toast" role="status"></div><div class="menu-scrim" id="menu-scrim" hidden></div><script type="module" src="mon-univers.js"></script>
 <script src="assets/native-communications.js"></script>
 <script src="app.js"></script><script>window.addEventListener("load",()=>{const view=new URLSearchParams(location.search).get("view");if(["phone","messages"].includes(view))document.querySelector('[data-view="'+view+'"]')?.click();});</script><script type="module" src="assets/i18n.js"></script>
