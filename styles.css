@@ -2796,8 +2796,11 @@ html body.nuage-dock-open .sidebar#nuageDock{transform:translateX(0)!important}
   height:auto!important;min-height:0!important;margin:0!important;padding:18px 14px!important;
   display:flex!important;flex-direction:column!important;align-items:stretch!important;
   border:1px solid rgba(255,255,255,.75)!important;border-left:0!important;
-  border-radius:0 20px 20px 0!important;background:rgba(248,252,255,.96)!important;
-  box-shadow:12px 0 38px rgba(48,71,93,.2)!important;backdrop-filter:blur(24px)!important;
+  border-radius:0 20px 20px 0!important;
+  background-color:rgba(30,12,48,.22)!important;
+  background-image:linear-gradient(155deg,rgba(24,7,38,.22),rgba(24,7,38,.42)),url("https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage-Photo-Messagerie/main/Ciel%20violet.jpeg")!important;
+  background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
+  box-shadow:12px 0 38px rgba(20,8,36,.32)!important;backdrop-filter:blur(8px)!important;
   transform:translateX(-105%)!important;
  }
  html body.nuage-dock-open .sidebar#nuageDock{transform:translateX(0)!important}
@@ -2923,7 +2926,7 @@ img,video,canvas,svg{max-width:100%}
   html body .app-shell{padding:0!important}
   html body .workspace{
     width:100%!important;max-width:100%!important;min-width:0!important;
-    padding:0 14px calc(104px + env(safe-area-inset-bottom))!important;
+    padding:0 14px 32px!important;
   }
   html body .topbar{width:100%;min-width:0}
   html body .hero-heading,html body .page-heading{max-width:100%;overflow-wrap:anywhere}
@@ -2933,11 +2936,7 @@ img,video,canvas,svg{max-width:100%}
   html body .message-layout{grid-template-columns:minmax(0,1fr)!important}
   html body .space-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   html body .folder-strip{grid-template-columns:minmax(0,1fr)!important}
-  html body .mobile-dock{
-    display:flex!important;right:9px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;
-    left:9px!important;z-index:11000!important;max-width:calc(100vw - 18px);
-  }
-  html body .mobile-dock button{min-width:0;min-height:44px}
+  html body .mobile-dock{display:none!important}
   html body .sidebar#nuageDock{
     display:flex!important;position:fixed!important;left:0!important;top:8px!important;bottom:8px!important;
     width:min(290px,86vw)!important;height:auto!important;min-height:0!important;
