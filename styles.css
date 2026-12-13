@@ -3005,3 +3005,57 @@ img,video,canvas,svg{max-width:100%}
   html body .nuage-orbit-sphere{animation:nuage-orbit-breathe 2.8s ease-in-out infinite!important}
   html body .nuage-orbit-sphere-small{animation:nuage-orbit-breathe 2.4s ease-in-out .35s infinite!important}
 }
+
+
+/* Correctifs mobiles validés — Studio créatif violet et retrait de la barre du titre. */
+@media(max-width:760px){
+  /* Le bloc de titre reste libre et transparent : aucune bordure verticale/grise. */
+  html body #photos > .hero-heading{
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    border-radius:0!important;
+    padding:0!important;
+    background:transparent!important;
+  }
+
+  /* Le cadre du Studio créatif reprend le violet électrique des autres espaces. */
+  html body .space-grid .space-card.creative-space{
+    border:1.7px solid #B000FF!important;
+    background:transparent!important;
+    background-color:transparent!important;
+    background-image:none!important;
+    box-shadow:0 0 0 1px rgba(176,0,255,.34),0 0 14px rgba(176,0,255,.48),0 0 30px rgba(176,0,255,.22)!important;
+    animation:creativeVioletFrame 4.3s ease-in-out infinite!important;
+  }
+
+  /* L'étoile reste blanche, entourée d'un cercle violet, sans fond ni reflet. */
+  html body .space-grid .creative-art{
+    display:grid!important;
+    place-items:center!important;
+    width:54px!important;
+    height:54px!important;
+    right:12px!important;
+    bottom:2px!important;
+    border:1.7px solid #B000FF!important;
+    border-radius:50%!important;
+    background:transparent!important;
+    background-color:transparent!important;
+    background-image:none!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    font-size:35px!important;
+    text-shadow:0 0 8px rgba(176,0,255,.75)!important;
+    filter:none!important;
+    box-shadow:0 0 0 1px rgba(176,0,255,.28),0 0 12px rgba(176,0,255,.48),inset 0 0 0 1px rgba(176,0,255,.12)!important;
+    animation:creativeStarViolet 3.1s ease-in-out infinite!important;
+  }
+}
+@keyframes creativeVioletFrame{
+  0%,100%{border-color:#B000FF;box-shadow:0 0 0 1px rgba(176,0,255,.30),0 0 12px rgba(176,0,255,.40),0 0 24px rgba(176,0,255,.18)}
+  50%{border-color:#D77BFF;box-shadow:0 0 0 2px rgba(176,0,255,.48),0 0 20px rgba(176,0,255,.68),0 0 34px rgba(176,0,255,.32)}
+}
+@keyframes creativeStarViolet{
+  0%,100%{transform:rotate(15deg) scale(1);filter:drop-shadow(0 0 5px rgba(176,0,255,.35))}
+  50%{transform:rotate(32deg) scale(1.12);filter:drop-shadow(0 0 12px rgba(176,0,255,.85))}
+}
