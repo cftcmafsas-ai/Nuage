@@ -1,13 +1,13 @@
-# Mon Nuage Photo et Messagerie
+# Univers nuage — Photo et Messagerie
 
-Interface unifiée de consultation et d'utilisation des espaces Photos et Messagerie, raccordée à Mon Univers.
+Interface unifiée de consultation et d'utilisation des espaces Photos et Messagerie, raccordée à Univers.
 
 [(https://99bf5d1b.mon-nuage-photo-messagerie.pages.dev/)](https://prototype-initial-app-shell.mon-nuage-photo-messagerie.pages.dev)
 ## Règles essentielles
 
-- Mon Univers est l'unique cerveau, système d'identité, autorisations, stockage et gestion.
+- Univers est l'unique cerveau, système d'identité, autorisations, stockage et gestion.
 - Cette interface ne crée ni base de données, ni bucket, ni stockage métier autonome.
-- Toute lecture ou écriture persistante passe par les services centraux authentifiés et le registre d'applications Mon Univers.
+- Toute lecture ou écriture persistante passe par les services centraux authentifiés et le registre d'applications Univers.
 - Les espaces Photos et Messagerie restent cloisonnés selon leurs autorisations centrales ; le partage entre eux est explicite et autorisé.
 - Les intégrations externes utilisent uniquement les API/OAuth officiels et leurs capacités réellement disponibles.
 - Aucun secret ou jeton ne doit être placé dans le code client ou dans GitHub.
