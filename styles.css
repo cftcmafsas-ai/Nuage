@@ -2974,3 +2974,34 @@ img,video,canvas,svg{max-width:100%}
   html body .nuage-dock-trigger span{width:5px!important;margin:0!important}
 }
 
+
+
+/* Correctifs mobiles — animations de l'accueil et identité violette du dock. */
+@media(max-width:760px){
+  html body .sidebar#nuageDock .main-nav .nav[data-view="phone"] .nav-icon,
+  html body .sidebar#nuageDock .main-nav .nav[data-view="shared"] .nav-icon{
+    color:#B000FF!important;-webkit-text-fill-color:#B000FF!important;
+    background:rgba(176,0,255,.12)!important;border:1.5px solid #B000FF!important;
+    box-shadow:0 0 10px rgba(176,0,255,.28)!important;font-variant-emoji:text;
+  }
+  html body .space-card.creative-space{
+    background:rgba(255,255,255,.10)!important;background-color:rgba(255,255,255,.10)!important;
+    border:1px solid rgba(255,255,255,.98)!important;
+    box-shadow:0 15px 32px rgba(255,255,255,.10),0 0 0 1px rgba(255,255,255,.24),inset 0 1px rgba(255,255,255,.9)!important;
+  }
+  /* Mouvements décoratifs de l'accueil rétablis sur mobile uniquement. */
+  html body .space-card.photo-space{animation:blueEdgePulse 3.8s ease-in-out infinite!important}
+  html body .space-card.people-space{animation:violetEdgePulse 4.1s ease-in-out infinite!important}
+  html body .space-card.message-space{animation:greenEdgePulse 3.9s ease-in-out infinite!important}
+  html body .space-card.creative-space{animation:peachEdgePulse 4.3s ease-in-out infinite!important}
+  html body .mini-gallery{animation:photoAlbumFloat 3.8s ease-in-out infinite!important}
+  html body .mini-gallery i{animation:photoAlbumFan 3.2s ease-in-out infinite!important}
+  html body .orbit-art{animation:peopleOrbit 11s linear infinite!important}
+  html body .orbit-art i{animation:peopleDotPulse 2.8s ease-in-out infinite!important}
+  html body .message-art i{animation:messageBob 2.6s ease-in-out infinite!important}
+  html body .creative-art{animation:creativeSpark 3.1s ease-in-out infinite!important}
+  html body .nuage-orbit-one{animation:nuage-orbit-spin 18s linear infinite!important}
+  html body .nuage-orbit-two{animation:nuage-orbit-spin-two 25s linear infinite!important}
+  html body .nuage-orbit-sphere{animation:nuage-orbit-breathe 2.8s ease-in-out infinite!important}
+  html body .nuage-orbit-sphere-small{animation:nuage-orbit-breathe 2.4s ease-in-out .35s infinite!important}
+}
