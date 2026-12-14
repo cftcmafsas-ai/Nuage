@@ -108,30 +108,42 @@
 <script src="app.js"></script><script>window.addEventListener("load",()=>{const view=new URLSearchParams(location.search).get("view");if(["phone","messages"].includes(view))document.querySelector('[data-view="'+view+'"]')?.click();});</script><script type="module" src="assets/i18n.js"></script>
 <script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-14" defer></script>
 <script src="https://mon-univers.rodolphetorrestirado.com/window-manager.js?v=20261206-4" defer></script>
-<script id="nuage-dock-controller">
-(function(){
+<script id="nuage-dock-controller">(function(){
  const dock=document.getElementById("nuageDock");
  const trigger=document.getElementById("nuage-dock-trigger");
  if(!dock||!trigger)return;
  const finePointer=window.matchMedia("(hover: hover) and (pointer: fine)");
+ const touchInteractive="a[href],button,input,select,textarea,[role='button'],[role='link'],[contenteditable='true'],label";
  function setOpen(open){
   document.body.classList.toggle("nuage-dock-open",!!open);
   trigger.setAttribute("aria-expanded",String(!!open));
   trigger.setAttribute("aria-label",open?"Fermer le Centre de pilotage":"Ouvrir le Centre de pilotage");
  }
  trigger.addEventListener("click",function(){setOpen(!document.body.classList.contains("nuage-dock-open"));});
- trigger.addEventListener("pointerenter",function(){if(finePointer.matches)setOpen(true);});
+ trigger.addEventListener("pointerenter",function(event){if(event.pointerType==="mouse"&&finePointer.matches)setOpen(true);});
  window.addEventListener("pointermove",function(event){
-  if(!finePointer.matches)return;
+  if(event.pointerType!=="mouse"||!finePointer.matches)return;
   const open=document.body.classList.contains("nuage-dock-open");
   if(event.clientX<=10){setOpen(true);return;}
   if(open&&event.clientX>dock.getBoundingClientRect().right+22)setOpen(false);
  },{passive:true});
  dock.addEventListener("pointerleave",function(event){
-  if(finePointer.matches&&event.clientX>dock.getBoundingClientRect().right+10)setOpen(false);
+  if(event.pointerType==="mouse"&&finePointer.matches&&event.clientX>dock.getBoundingClientRect().right+10)setOpen(false);
  });
  document.addEventListener("pointerdown",function(event){
-  if(!finePointer.matches&&!dock.contains(event.target)&&!trigger.contains(event.target))setOpen(false);
+  const insideDock=dock.contains(event.target),insideTrigger=trigger.contains(event.target);
+  const touchLike=event.pointerType==="touch"||event.pointerType==="pen";
+  if(touchLike){
+   if(insideDock||insideTrigger)return;
+   const targetIsInteractive=event.target instanceof Element&&event.target.closest(touchInteractive);
+   if(event.clientX<=44&&!targetIsInteractive&&!document.body.classList.contains("nuage-dock-open")){
+    setOpen(true);
+    return;
+   }
+   setOpen(false);
+   return;
+  }
+  if(!finePointer.matches&&!insideDock&&!insideTrigger)setOpen(false);
  });
  document.addEventListener("keydown",function(event){
   if(event.key==="Escape"&&document.body.classList.contains("nuage-dock-open")){setOpen(false);trigger.focus();}
@@ -140,6 +152,5 @@
  dock.addEventListener("focusout",function(event){
   if(event.relatedTarget&&!dock.contains(event.relatedTarget)&&event.relatedTarget!==trigger)setOpen(false);
  });
-})();
-</script>
+})();</script>
 </body></html>
