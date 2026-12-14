@@ -1,23 +1,34 @@
-# Mon Nuage Photo et Messagerie
+# Univers Nuage
 
-Interface unifiée de consultation et d'utilisation des espaces Photos et Messagerie, raccordée à Mon Univers.
+Interface unique de consultation et d'utilisation des espaces Photos et Messagerie, intégrée à l'écosystème Univers.
 
-[(https://99bf5d1b.mon-nuage-photo-messagerie.pages.dev/)](https://prototype-initial-app-shell.mon-nuage-photo-messagerie.pages.dev)
-## Règles essentielles
+## Adresse de production provisoire
 
-- Mon Univers est l'unique cerveau, système d'identité, autorisations, stockage et gestion.
-- Cette interface ne crée ni base de données, ni bucket, ni stockage métier autonome.
-- Toute lecture ou écriture persistante passe par les services centraux authentifiés et le registre d'applications Mon Univers.
-- Les espaces Photos et Messagerie restent cloisonnés selon leurs autorisations centrales ; le partage entre eux est explicite et autorisé.
+https://mon-nuage-photo-messagerie.pages.dev/
+
+Cette adresse Pages est la référence provisoire de production. Aucun domaine personnalisé n'est configuré pour le moment. Les anciennes URL de prévisualisation contenant `prototype-initial-app-shell` ne doivent plus être utilisées.
+
+## Architecture centrale
+
+- Univers est l'unique système d'identité, de session, d'autorisations, de données, de fichiers, de préférences et de sauvegardes.
+- Univers Nuage est une interface applicative ; elle ne possède pas de compte, base de données, bucket ou stockage métier autonome.
+- Toute lecture et écriture persistante passe par les services centraux authentifiés et le registre d'applications Univers.
+- Les accès sont déterminés par le registre central ; les utilisateurs ne doivent pas avoir des URL différentes selon leur compte.
+- Les espaces Photos et Messagerie restent cloisonnés selon les autorisations centrales ; leur partage est explicite et autorisé.
 - Les intégrations externes utilisent uniquement les API/OAuth officiels et leurs capacités réellement disponibles.
-- Aucun secret ou jeton ne doit être placé dans le code client ou dans GitHub.
-- GitHub + Cloudflare uniquement ; aucun Vercel ni Netlify.
+- Aucun secret fournisseur ni jeton ne doit être placé dans le code client ou dans GitHub.
 
-## État initial
+## Déploiement
 
-Dépôt nouvellement créé. Le prototype sera développé sur une branche de test distincte de `main`. Aucune donnée ancienne ne sera migrée ou supprimée sans inventaire, tests et autorisation explicite.
+- Dépôt GitHub : `cftcmafsas-ai/Univers-Nuage`.
+- Branche de production : `main`.
+- Le déploiement est piloté par GitHub vers Cloudflare Pages.
+- L'adresse Pages ci-dessus est provisoire ; aucun domaine personnalisé n'est demandé ou configuré à ce stade.
+- Les branches de prévisualisation ne constituent pas des sources de production.
 
-## Aperçu Cloudflare
+## Nettoyage et données
 
-La branche `prototype/initial-app-shell` est réservée aux déploiements de prévisualisation Cloudflare Pages. La branche `main` reste la branche de production et ne doit pas être modifiée ni remplacée lors des essais du prototype.
-Déploiement de prévisualisation Cloudflare du prototype initial.
+- La version de production est celle actuellement publiée sur `main`.
+- Ne pas réintroduire les anciens systèmes d'authentification, de stockage ou de synchronisation qui créeraient une identité ou un stockage parallèle.
+- Ne pas supprimer de données utilisateur pendant un nettoyage de code.
+- Les originaux et leurs références centrales doivent être préservés.
