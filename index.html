@@ -6,6 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assets/contact-search.css"><link rel="manifest" href="manifest.webmanifest"><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js",{scope:"./"}).catch(error=>console.warn("Installation hors ligne indisponible",error)));}</script>
+<link rel="stylesheet" href="https://univers.rodolphetorrestirado.com/shared/universal-actions.css?v=20261214-1">
 </head>
 <body>
 <button type="button" class="nuage-dock-trigger" id="nuage-dock-trigger" aria-controls="nuageDock" aria-expanded="false" aria-label="Ouvrir le Centre de pilotage"><span aria-hidden="true"></span></button>
@@ -153,4 +154,5 @@
   if(event.relatedTarget&&!dock.contains(event.relatedTarget)&&event.relatedTarget!==trigger)setOpen(false);
  });
 })();</script>
+<script src="https://univers.rodolphetorrestirado.com/shared/universal-actions.js?v=20261214-1" defer></script>
 </body></html>
