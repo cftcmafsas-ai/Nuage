@@ -418,10 +418,12 @@ body.light .folder-open-panel.panel{background:transparent!important}
     z-index:2;
   }
   .left-rail{transform:translateX(calc(100% - 38px))}
-  .left-rail:hover{transform:translateX(calc(100% - 38px))}
   .left-rail.touch-open{transform:translateX(0)}
   .left-rail.rail-dismissed{transform:translateX(calc(100% - 38px))!important}
   body.light .rail-touch-toggle{background:rgba(250,243,230,.72);color:#7a5b1e}
+}
+@media(hover:none) and (pointer:coarse){
+  .left-rail:hover:not(.touch-open):not(.rail-dismissed){transform:translateX(calc(100% - 38px))}
 }
 
 </style>
