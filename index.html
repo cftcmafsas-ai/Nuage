@@ -27,13 +27,20 @@ a{color:inherit;text-decoration:none}
 .brand{display:flex;align-items:center;gap:16px;min-width:0}
 .brand-logo-img{width:74px;height:74px;flex-shrink:0;object-fit:contain;border-radius:14px;filter:drop-shadow(0 0 18px rgba(230,184,92,.55)) drop-shadow(0 2px 4px rgba(0,0,0,.5));background:transparent;display:block}
 .brand-copy strong{display:block;font:600 clamp(15px,2vw,20px) Cinzel,serif;letter-spacing:.12em;color:var(--gold-hi);text-shadow:0 0 16px rgba(230,184,92,.35);white-space:nowrap}
-.brand-copy small{display:block;margin-top:3px;color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.brand-copy small{display:block;margin-top:3px;color:var(--gold-hi);font-size:10px;letter-spacing:.08em;text-transform:none;text-shadow:0 0 10px rgba(230,184,92,.28)}
 .topbar-right{margin-left:auto;display:flex;gap:10px;align-items:center}
 .status-pill.sync{cursor:default}
 .status-pill.sync i{transition:background .3s ease,box-shadow .3s ease}
 
-.workspace{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 100px)}
-.left-rail{position:sticky;top:100px;height:calc(100vh - 100px);padding:22px 14px;display:flex;flex-direction:column;gap:6px;background:rgba(4,11,24,.42);backdrop-filter:blur(20px) saturate(160%);border-right:1px solid rgba(230,184,92,.25)}
+.workspace{display:block;min-height:calc(100vh - 100px)}
+.rail-shell{position:fixed;z-index:1000;top:0;right:0;width:10px;height:100dvh;transition:width .28s ease;overflow:visible}
+.rail-shell.is-open{width:min(270px,86vw)}
+.left-rail{position:absolute;top:0;right:0;left:auto;width:270px;max-width:86vw;height:100%;max-height:100dvh;margin:0;padding:22px 14px;display:flex;flex-direction:column;gap:6px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;white-space:normal;background:rgba(4,11,24,.96);border:1px solid rgba(230,184,92,.32);border-right:0;border-radius:20px 0 0 20px;box-shadow:-14px 0 36px rgba(0,0,0,.24);transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility .28s ease}
+.rail-shell.is-open .left-rail{transform:translateX(0);visibility:visible}
+.rail-edge-trigger{position:absolute;top:0;right:0;width:10px;height:100%;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;touch-action:manipulation}
+.rail-edge-trigger::after{content:"";position:absolute;top:0;right:3px;width:2px;height:100%;background:linear-gradient(180deg,transparent,var(--cyan) 18%,var(--gold-hi) 50%,var(--cyan) 82%,transparent);box-shadow:0 0 9px rgba(63,216,255,.55);opacity:.82;transition:opacity .2s,width .2s}
+.rail-edge-trigger:focus-visible{outline:2px solid var(--gold-hi);outline-offset:-3px}
+.rail-shell.is-open .rail-edge-trigger{opacity:0;pointer-events:none}
 .rail-label{display:none}
 .nav{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid transparent;border-radius:14px;color:var(--text);text-align:left;font-size:12.5px;font-weight:500;transition:all .22s}
 .nav::before{content:"";position:absolute;left:0;top:50%;width:2px;height:0;background:linear-gradient(180deg,var(--gold-hi),var(--gold));border-radius:2px;transform:translateY(-50%);transition:height .25s}
@@ -309,12 +316,14 @@ body.light::before{opacity:.25}
 body.light .topbar{background:rgba(250,243,230,.88);border-bottom-color:rgba(180,140,80,.4);color:#3a2e1f}
 body.light .brand-copy strong,body.light h1,body.light .panel-head strong,body.light .settings-panel-head strong{color:#7a5b1e}
 body.light .brand-copy small,body.light .intro p,body.light .hint,body.light .tool-row-label small{color:#6a5842}
-body.light .left-rail{background:rgba(250,243,230,.55);border-right-color:rgba(180,140,80,.4)}
+body.light .left-rail{background:rgba(4,11,24,.96);border-left-color:rgba(180,140,80,.4)}
 body.light .nav{color:#3a2e1f}
 body.light .nav:hover,body.light .nav.active{color:#7a5b1e}
 body.light .panel,body.light .settings-panel,body.light .map-panel{background:linear-gradient(145deg,rgba(255,250,240,.95),rgba(245,235,220,.9));color:#3a2e1f;border-color:rgba(180,140,80,.5)}
 body.light .field{background:rgba(255,250,240,.9);color:#3a2e1f;border-color:rgba(180,140,80,.4)}
 body.light .folder-card{background:transparent;border-color:rgba(214,168,79,.78)}
+body.light .folder-open-panel.panel{background:transparent;color:inherit;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:rgba(214,168,79,.55)}
+body.light .folder-item{background:transparent}
 body.light .folder-name,body.light .folder-item{color:#7a5b1e}
 body.light .folder-meta{color:#6a5842}
 body.light .context-menu{background:linear-gradient(145deg,#fef9ef,#f5ebd9);border-color:rgba(180,140,80,.6)}
@@ -329,8 +338,11 @@ body.light .map-sim{background:linear-gradient(135deg,#f0e8d8,#f5ebd9)}
 
 @media(max-width:900px){
   .workspace{display:block}
-  .left-rail{position:relative;top:auto;width:auto;height:auto;max-height:none;margin:10px 12px 0;padding:10px;display:flex;flex-direction:row;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;border-radius:18px;border-right:1px solid rgba(230,184,92,.25)}
-  .nav{flex:0 0 auto;width:auto;min-height:44px;padding:11px 14px;font-size:12px;border-radius:14px}
+  .rail-shell{width:12px}
+  .rail-shell.is-open{width:min(270px,86vw)}
+  .rail-edge-trigger{width:12px}
+  .left-rail{padding:18px 12px}
+  .nav{flex:0 0 auto;width:100%;min-height:46px;padding:12px 14px;font-size:12px;border-radius:14px}
   .nav:hover{padding-left:14px}
   .nav::before{display:none}
   .main{width:100%;padding:22px 14px 90px}
@@ -344,6 +356,9 @@ body.light .map-sim{background:linear-gradient(135deg,#f0e8d8,#f5ebd9)}
   .map-sim{height:300px}
 }
 @media(max-width:600px){
+  .rail-shell{width:18px}
+  .rail-shell.is-open{width:min(270px,86vw)}
+  .rail-edge-trigger{width:18px}
   .topbar{padding:10px 12px;gap:10px}
   .brand-logo-img{width:58px;height:58px}
   .brand-copy strong{font-size:14px}
@@ -368,64 +383,6 @@ body.light .map-sim{background:linear-gradient(135deg,#f0e8d8,#f5ebd9)}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
-/* Ajustements ciblés : transparence des dossiers et navigation latérale temporaire */
-.workspace{display:block;min-height:calc(100vh - 100px)}
-.left-rail{
-  position:fixed;top:100px;right:0;bottom:0;left:auto;
-  width:min(270px,86vw);height:auto;max-height:none;margin:0;
-  padding:22px 14px;display:flex;flex-direction:column;gap:6px;
-  overflow-x:hidden;overflow-y:auto;white-space:normal;
-  background:rgba(4,11,24,.34);backdrop-filter:none;-webkit-backdrop-filter:none;
-  border:1px solid rgba(230,184,92,.28);border-right:0;
-  border-radius:20px 0 0 20px;box-shadow:-12px 0 34px rgba(0,0,0,.18);
-  z-index:50;transform:translateX(calc(100% - 8px));
-  transition:transform .28s ease;
-}
-.left-rail:hover{transform:translateX(0)}
-.left-rail.rail-dismissed{transform:translateX(calc(100% - 8px))!important}
-.left-rail .nav{flex:0 0 auto;width:100%;min-height:44px}
-.left-rail .nav:hover{padding-left:18px}
-.rail-touch-toggle{display:none}
-body.light .left-rail{background:rgba(250,243,230,.34);border-color:rgba(180,140,80,.34)}
-.brand-copy small{color:var(--gold-hi);text-shadow:0 0 10px rgba(230,184,92,.28)}
-body.light .brand-copy small{color:#7a5b1e}
-
-/* Dossiers, panneaux d'ouverture et éléments : transparence réelle */
-.folder-card,.folder-item,.folder-open-panel.panel{
-  background:transparent!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
-.folder-open-panel.panel{
-  border-color:rgba(214,168,79,.55);
-  box-shadow:0 12px 28px rgba(0,0,0,.12);
-}
-body.light .folder-open-panel.panel{background:transparent!important}
-
-@media(max-width:900px){
-  .workspace{display:block}
-  .left-rail{top:88px;right:0;bottom:0;left:auto;width:min(270px,86vw);height:auto;max-height:none;margin:0;padding:18px 12px;display:flex;flex-direction:column;align-items:stretch;gap:6px;overflow-x:hidden;overflow-y:auto;white-space:normal;border-radius:20px 0 0 20px;border-right:0}
-  .left-rail .nav{flex:0 0 auto;width:100%;min-height:46px;padding:12px 14px}
-  .left-rail .nav:hover{padding-left:18px}
-}
-@media(any-pointer:coarse){
-  .rail-touch-toggle{
-    display:flex;position:absolute;top:18px;right:0;width:38px;height:58px;
-    align-items:center;justify-content:center;border:1px solid rgba(230,184,92,.58);
-    border-right:0;border-radius:14px 0 0 14px;
-    background:rgba(4,11,24,.58);color:var(--gold-hi);
-    font-size:20px;box-shadow:-4px 0 18px rgba(63,216,255,.12);
-    z-index:2;
-  }
-  .left-rail{transform:translateX(calc(100% - 38px))}
-  .left-rail.touch-open{transform:translateX(0)}
-  .left-rail.rail-dismissed{transform:translateX(calc(100% - 38px))!important}
-  body.light .rail-touch-toggle{background:rgba(250,243,230,.72);color:#7a5b1e}
-}
-@media(hover:none) and (pointer:coarse){
-  .left-rail:hover:not(.touch-open):not(.rail-dismissed){transform:translateX(calc(100% - 38px))}
-}
-
 </style>
 </head>
 <body>
@@ -446,8 +403,9 @@ body.light .folder-open-panel.panel{background:transparent!important}
 </header>
 
 <div class="workspace">
-  <aside class="left-rail" id="leftRail" aria-label="Navigation">
-    <button class="rail-touch-toggle" id="railTouchToggle" type="button" aria-label="Afficher ou masquer la navigation" aria-expanded="false">‹</button>
+  <div class="rail-shell" id="railShell">
+    <button class="rail-edge-trigger" id="railEdgeTrigger" type="button" aria-label="Afficher la navigation" aria-controls="leftRail" aria-expanded="false"></button>
+    <aside class="left-rail" id="leftRail" aria-label="Navigation" aria-hidden="true">‹</button>
     <button class="nav active" data-view="calls"><span class="ico">◉</span>Appels</button>
     <button class="nav" data-view="messages"><span class="ico">✉</span>Messagerie</button>
     <button class="nav" data-view="folders"><span class="ico">▱</span>Fichiers & dossiers</button>
@@ -458,7 +416,8 @@ body.light .folder-open-panel.panel{background:transparent!important}
     <button class="nav" data-view="maps"><span class="ico">⌖</span>Cartes & déplacements</button>
     <button class="nav" data-view="settings"><span class="ico">⚙</span>Paramètres</button>
     <div class="rail-bottom"><span class="central-mark">✦</span>UNIVERS NUAGE</div>
-  </aside>
+    </aside>
+  </div>
 
   <main class="main">
 
@@ -1134,26 +1093,43 @@ function initSync(){
 }
 
 /* ================= NAVIGATION ================= */
+const railShell=$('railShell');
+const railEdge=$('railEdgeTrigger');
+const leftRail=$('leftRail');
+function openNavigation(){
+  if(!railShell||!leftRail||!railEdge)return;
+  railShell.classList.add('is-open');
+  leftRail.setAttribute('aria-hidden','false');
+  railEdge.setAttribute('aria-expanded','true');
+}
+function closeNavigation(){
+  if(!railShell||!leftRail||!railEdge)return;
+  railShell.classList.remove('is-open');
+  leftRail.setAttribute('aria-hidden','true');
+  railEdge.setAttribute('aria-expanded','false');
+}
+railShell?.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')openNavigation();});
+railShell?.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')closeNavigation();});
+railEdge?.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(window.matchMedia('(pointer: coarse)').matches){
+    railShell.classList.contains('is-open')?closeNavigation():openNavigation();
+  }
+});
+document.addEventListener('click',e=>{
+  if(railShell?.classList.contains('is-open')&&!railShell.contains(e.target))closeNavigation();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNavigation();});
 function switchView(n){
+  closeNavigation();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+n));
   document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===n));
-  const rail=$('leftRail');
-  if(rail){rail.classList.remove('touch-open');rail.classList.add('rail-dismissed');$('railTouchToggle')?.setAttribute('aria-expanded','false');}
   if(n==='memory')updateMemoryStats();
   if(n==='calls')renderCallsHistory();
   if(n==='maps')renderPlaces();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
-$('leftRail')?.addEventListener('pointerleave',()=>{$('leftRail').classList.remove('rail-dismissed');});
-$('railTouchToggle')?.addEventListener('click',e=>{
-  e.stopPropagation();
-  const rail=$('leftRail');
-  const opened=rail.classList.toggle('touch-open');
-  rail.classList.remove('rail-dismissed');
-  $('railTouchToggle').setAttribute('aria-expanded',String(opened));
-  $('railTouchToggle').textContent=opened?'›':'‹';
-});
 
 /* ================= APPELS ================= */
 (function(){
