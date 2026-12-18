@@ -367,6 +367,12 @@ body.light .map-sim{background:linear-gradient(135deg,#f0e8d8,#f5ebd9)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Ajustements ciblés : navigation masquée et identité dorée */
+.workspace{grid-template-columns:minmax(0,1fr)}
+.left-rail{display:none!important}
+.brand-copy small{color:var(--gold-hi);text-shadow:0 0 10px rgba(230,184,92,.28)}
+body.light .brand-copy small{color:#7a5b1e}
 </style>
 </head>
 <body>
