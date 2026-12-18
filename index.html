@@ -368,11 +368,62 @@ body.light .map-sim{background:linear-gradient(135deg,#f0e8d8,#f5ebd9)}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
-/* Ajustements ciblés : navigation masquée et identité dorée */
-.workspace{grid-template-columns:minmax(0,1fr)}
-.left-rail{display:none!important}
+/* Ajustements ciblés : transparence des dossiers et navigation latérale temporaire */
+.workspace{display:block;min-height:calc(100vh - 100px)}
+.left-rail{
+  position:fixed;top:100px;right:0;bottom:0;left:auto;
+  width:min(270px,86vw);height:auto;max-height:none;margin:0;
+  padding:22px 14px;display:flex;flex-direction:column;gap:6px;
+  overflow-x:hidden;overflow-y:auto;white-space:normal;
+  background:rgba(4,11,24,.34);backdrop-filter:none;-webkit-backdrop-filter:none;
+  border:1px solid rgba(230,184,92,.28);border-right:0;
+  border-radius:20px 0 0 20px;box-shadow:-12px 0 34px rgba(0,0,0,.18);
+  z-index:50;transform:translateX(calc(100% - 8px));
+  transition:transform .28s ease;
+}
+.left-rail:hover{transform:translateX(0)}
+.left-rail.rail-dismissed{transform:translateX(calc(100% - 8px))!important}
+.left-rail .nav{flex:0 0 auto;width:100%;min-height:44px}
+.left-rail .nav:hover{padding-left:18px}
+.rail-touch-toggle{display:none}
+body.light .left-rail{background:rgba(250,243,230,.34);border-color:rgba(180,140,80,.34)}
 .brand-copy small{color:var(--gold-hi);text-shadow:0 0 10px rgba(230,184,92,.28)}
 body.light .brand-copy small{color:#7a5b1e}
+
+/* Dossiers, panneaux d'ouverture et éléments : transparence réelle */
+.folder-card,.folder-item,.folder-open-panel.panel{
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.folder-open-panel.panel{
+  border-color:rgba(214,168,79,.55);
+  box-shadow:0 12px 28px rgba(0,0,0,.12);
+}
+body.light .folder-open-panel.panel{background:transparent!important}
+
+@media(max-width:900px){
+  .workspace{display:block}
+  .left-rail{top:88px;right:0;bottom:0;left:auto;width:min(270px,86vw);height:auto;max-height:none;margin:0;padding:18px 12px;display:flex;flex-direction:column;align-items:stretch;gap:6px;overflow-x:hidden;overflow-y:auto;white-space:normal;border-radius:20px 0 0 20px;border-right:0}
+  .left-rail .nav{flex:0 0 auto;width:100%;min-height:46px;padding:12px 14px}
+  .left-rail .nav:hover{padding-left:18px}
+}
+@media(any-pointer:coarse){
+  .rail-touch-toggle{
+    display:flex;position:absolute;top:18px;right:0;width:38px;height:58px;
+    align-items:center;justify-content:center;border:1px solid rgba(230,184,92,.58);
+    border-right:0;border-radius:14px 0 0 14px;
+    background:rgba(4,11,24,.58);color:var(--gold-hi);
+    font-size:20px;box-shadow:-4px 0 18px rgba(63,216,255,.12);
+    z-index:2;
+  }
+  .left-rail{transform:translateX(calc(100% - 38px))}
+  .left-rail:hover{transform:translateX(calc(100% - 38px))}
+  .left-rail.touch-open{transform:translateX(0)}
+  .left-rail.rail-dismissed{transform:translateX(calc(100% - 38px))!important}
+  body.light .rail-touch-toggle{background:rgba(250,243,230,.72);color:#7a5b1e}
+}
+
 </style>
 </head>
 <body>
@@ -394,6 +445,7 @@ body.light .brand-copy small{color:#7a5b1e}
 
 <div class="workspace">
   <aside class="left-rail" id="leftRail" aria-label="Navigation">
+    <button class="rail-touch-toggle" id="railTouchToggle" type="button" aria-label="Afficher ou masquer la navigation" aria-expanded="false">‹</button>
     <button class="nav active" data-view="calls"><span class="ico">◉</span>Appels</button>
     <button class="nav" data-view="messages"><span class="ico">✉</span>Messagerie</button>
     <button class="nav" data-view="folders"><span class="ico">▱</span>Fichiers & dossiers</button>
@@ -1083,12 +1135,23 @@ function initSync(){
 function switchView(n){
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+n));
   document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===n));
+  const rail=$('leftRail');
+  if(rail){rail.classList.remove('touch-open');rail.classList.add('rail-dismissed');$('railTouchToggle')?.setAttribute('aria-expanded','false');}
   if(n==='memory')updateMemoryStats();
   if(n==='calls')renderCallsHistory();
   if(n==='maps')renderPlaces();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+$('leftRail')?.addEventListener('pointerleave',()=>{$('leftRail').classList.remove('rail-dismissed');});
+$('railTouchToggle')?.addEventListener('click',e=>{
+  e.stopPropagation();
+  const rail=$('leftRail');
+  const opened=rail.classList.toggle('touch-open');
+  rail.classList.remove('rail-dismissed');
+  $('railTouchToggle').setAttribute('aria-expanded',String(opened));
+  $('railTouchToggle').textContent=opened?'›':'‹';
+});
 
 /* ================= APPELS ================= */
 (function(){
